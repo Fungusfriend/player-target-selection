@@ -1,0 +1,4 @@
+name=Player Target Selection
+id=PlayerTargetSelection
+description=When players stand close together, right-click options that target a player (Trade, Medical Check, Check Stats, Wake up) open a submenu listing every nearby player. Hovering a name outlines that character. Client side only.
+versionMin=42.0.0

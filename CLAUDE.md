@@ -1,0 +1,16 @@
+# Player Target Selection
+
+## Scope
+- Groups vanilla's player-targeted world right-click options (Medical Check, Wake up, Check Stats, Trade) into
+  per-option submenus listing nearby players, and outlines the hovered player.
+- Client-only. Don't change what an option does: call vanilla's handlers with vanilla's arguments.
+- Rules per option are a port of Java `ISWorldObjectContextMenuLogic.doClickedPlayerMenu` and
+  `MedicalRequests.isCheckForbidden` (see `Targets.lua`). After a game update, diff those in the bytecode dump.
+- License: GPL-3.0-or-later, except `Targets.lua` (ported game code, The Indie Stone's; see README License). New code
+  ported from the game goes in `Targets.lua` or another file headed the same way, never in a GPL file.
+- Character outlines are cleared every frame by `IsoMovingObject.renderlast`; `Highlight.lua` sets them again on
+  `OnTick`, as vanilla's `DebugContextMenu.onTick` does.
+
+## Testing
+- `tests/run-tests.ps1` runs the offline tests (LuaJIT with stubs for the game API).
+- In-game checks are in `TESTING.md`. Most need two or three clients; see `pz-tools\MP-TWO-CLIENTS.md`.

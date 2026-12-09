@@ -1,0 +1,15 @@
+version=1
+title=Player Target Selection
+description=When players stand close together, it's hard to right-click the right one for a trade, a medical check or (for admins) Check Stats. Vanilla only ever offers these options for one player under the click.
+description=
+description=This mod lists every player near the click. Each player option (Trade, Medical Check, Check Stats, and Wake up in debug mode) opens a submenu of players, nearest first. Hover a name and that character is outlined, the same way an item is outlined when you hover it in the inventory.
+description=
+description=With only one player nearby, the menu looks like vanilla's, with the hover outline added.
+description=
+description=Client side: each player who wants it needs it. Safe to add to or remove from an existing server.
+description=
+description=Build 42.
+description=
+description=License: GPL-3.0-or-later, except Targets.lua, which is ported from the game's own code and stays The Indie Stone's.
+tags=Build 42
+visibility=public
