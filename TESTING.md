@@ -13,10 +13,10 @@ expected: that's what the in-game cases are for.
 
 ## Setup
 
-Follow [`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/MP-TWO-CLIENTS.md) in
+Follow [`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/docs/MP-TWO-CLIENTS.md) in
 [pz-tools](https://github.com/Fungusfriend/pz-tools). For this mod:
 
-- Deploy with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/Deploy-PzMods.ps1):
+- Deploy with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/scripts/Deploy-PzMods.ps1):
   `Deploy-PzMods.ps1 player-target-selection -NoSteam`, then restart whatever was running.
 - Server `servertest.ini`: `Mods=PlayerTargetSelection`.
 - **A (`admin`) is the viewer** (right-clicks), **B (`tester2`) and C are the targets.** Cases marked **3** need a third
