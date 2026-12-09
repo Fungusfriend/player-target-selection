@@ -13,4 +13,4 @@
 
 ## Testing
 - `tests/run-tests.ps1` runs the offline tests (LuaJIT with stubs for the game API).
-- In-game checks are in `TESTING.md`. Most need two or three clients; see `pz-tools\MP-TWO-CLIENTS.md`.
+- In-game checks are in `TESTING.md`. Most need two or three clients; see `pz-tools\docs\MP-TWO-CLIENTS.md`.
