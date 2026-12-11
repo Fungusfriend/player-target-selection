@@ -65,3 +65,17 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** It is ported game code. See "Ported game code is not GPL" in pz-tools.
 - **Rejected:** Keeping it under the GPL.
 - **By:** Claude found it, Fungusfriend chose the same treatment as `chat-bubble-fix` `Text.lua`
+
+### Character, chat or account names
+
+- **Date:** 2026-12-11
+- **Decision:** The menus show character names by default; a sandbox option switches to Fungal RP Chat names or
+  vanilla's account names. A disguised player shows vanilla's disguised name in every mode; account names follow
+  vanilla exactly. Check Stats shows the chosen name plus the account name. With one player near the click, vanilla's
+  flat option and tooltip are renamed in place, only while their text is still vanilla's.
+- **Reason:** Not recorded for the feature itself. Sandbox option: the server admin picks for everyone, which fits RP
+  servers that want account names hidden. Disguise: a character or chat name would reveal who is behind a mask.
+- **Rejected:** A client mod option (the server couldn't enforce hiding account names), both a sandbox and a client
+  option, a Lua flag only; ignoring the disguise; Check Stats without the account name; leaving vanilla's flat option
+  with the account name.
+- **By:** Fungusfriend (setting, disguise, Check Stats and renaming: Claude, accepted by Fungusfriend)

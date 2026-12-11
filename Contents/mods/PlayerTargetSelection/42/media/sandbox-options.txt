@@ -1,0 +1,10 @@
+VERSION = 1,
+
+option PlayerTargetSelection.NameShown = {
+	type = enum,
+	numValues = 3,
+	default = 1,
+	page = PlayerTargetSelection,
+	translation = PlayerTargetSelection_NameShown,
+	valueTranslation = PlayerTargetSelection_NameShown,
+}

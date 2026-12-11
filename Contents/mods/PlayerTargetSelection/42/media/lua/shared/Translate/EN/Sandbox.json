@@ -1,0 +1,8 @@
+{
+    "Sandbox_PlayerTargetSelection": "Player Target Selection",
+    "Sandbox_PlayerTargetSelection_NameShown": "Names in player menus",
+    "Sandbox_PlayerTargetSelection_NameShown_tooltip": "Which name the right-click options for another player (Trade, Medical Check, Check Stats, Wake up) show. A disguised player shows the game's disguised name whatever is chosen. Check Stats also shows the account name. Chat names need Fungal RP Chat; without it, character names are used.",
+    "Sandbox_PlayerTargetSelection_NameShown_option1": "Character names",
+    "Sandbox_PlayerTargetSelection_NameShown_option2": "Chat names (Fungal RP Chat)",
+    "Sandbox_PlayerTargetSelection_NameShown_option3": "Account names (vanilla)"
+}

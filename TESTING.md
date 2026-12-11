@@ -8,8 +8,9 @@
 
 They cover the menu rewrite (vanilla options found, removed and replaced in place, ids renumbered), each option's
 rules (invisible, animal, Hemophobic, Check Stats, disguise, trade distance, debug-only Wake up), the screen hit test,
-and the hover outline's tick refresh, with the game API stubbed out. They don't prove the game calls behave as
-expected: that's what the in-game cases are for.
+the hover outline's tick refresh, and the name modes (character, chat, account, disguise, renaming vanilla's
+options), with the game API stubbed out. They don't prove the game calls behave as expected: that's what the in-game
+cases are for.
 
 ## Setup
 
@@ -18,7 +19,10 @@ Follow [`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/
 
 - Deploy with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/scripts/Deploy-PzMods.ps1):
   `Deploy-PzMods.ps1 player-target-selection -NoSteam`, then restart whatever was running.
-- Server `servertest.ini`: `Mods=PlayerTargetSelection`.
+- Server `servertest.ini`: `Mods=PlayerTargetSelection`. For case 17, also Fungal RP Chat and Chat Bubble Fix.
+- Name setting: `PlayerTargetSelection.NameShown` in the server's `servertest_SandboxVars.lua` (1 character, 2 chat,
+  3 account). Restart the server after changing it (PZ-NOTES: Apply Changes is unreliable). Cases 1 to 14 name
+  players by account (`tester2`): run them with 3, or with the default (1) read those names as character names.
 - **A (`admin`) is the viewer** (right-clicks), **B (`tester2`) and C are the targets.** Cases marked **3** need a third
   client, which `MP-TWO-CLIENTS.md` doesn't cover yet; the rest work with two.
 - Debug logging: start A with `-debug` to see `[PlayerTargetSelection] player 0: N nearby players, replaced M vanilla
@@ -42,7 +46,11 @@ Follow [`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/
 | 12 | 3 | **Mixed distance.** B next to A, C 3 tiles away, A clicks between them: in the Trade submenu, C is greyed out with the tooltip, B isn't. | |
 | 13 | 2 | **Wake up (debug).** Server and A in debug mode, B asleep. A right-clicks B: `Wake up tester2` works. Without debug mode it isn't offered (vanilla). | |
 | 14 | 2 | **Joypad.** If a controller is available: A's joypad context menu on B shows the options; navigating to them outlines B. | |
-| 15 | 2 | **No errors.** Search A's `console.txt` for `PlayerTargetSelection`, `ERROR` and `tried to call nil`. | |
+| 15 | 2 | **Sandbox page.** Host or server settings show a `Player Target Selection` page with `Names in player menus`, its tooltip and three values; `Character names` is the default. | |
+| 16 | 2 | **Character names (1).** A right-clicks next to B: `Trade with <B's forename surname>`. Move B 3 tiles away: tooltip `You need to get closer to <B's character name>`. With C (**3**): Trade and Medical Check submenus list character names. A as admin: Check Stats submenu shows `<character name> (tester2)`. | |
+| 17 | 2 | **Chat names (2).** With Fungal RP Chat, B sets a chat name: the options show it. Without Fungal RP Chat on the server: character names. | |
+| 18 | 2 | **Disguise.** B wears something vanilla treats as a disguise (a mask that hides the face). In modes 1 and 2, A's Trade and Medical Check show vanilla's disguised name, never B's character or chat name; Check Stats still shows the real name. Mode 3 matches vanilla. | |
+| 19 | 2 | **No errors.** Search A's `console.txt` for `PlayerTargetSelection`, `ERROR` and `tried to call nil`. | |
 
 If case 2 flickers, the outline isn't surviving to the frame's render: move the refresh in `Highlight.lua` from
 `OnTick` to `OnPreUIDraw` and retest.
