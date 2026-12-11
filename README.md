@@ -1,5 +1,8 @@
 # Player Target Selection
 
+> [!CAUTION]
+> Work in progress: this mod has not been fully tested yet. Expect bugs.
+
 Project Zomboid (Build 42) client mod. When players stand close together, right-click options that target a player
 open a submenu listing every player near the click. Hovering a name outlines that character, the same way a world item
 is outlined when you hover it in the inventory.
