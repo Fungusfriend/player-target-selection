@@ -11,8 +11,10 @@
 - Player names: `Names.lua`, chosen by sandbox option `NameShown` (character, Fungal RP Chat, account; character by
   default). Chat names come from `FungalRPChat.Profiles.name(username)`, an optional soft dependency (no `require=`);
   if that API changes, chat names fall back to character names. A disguise always wins over a character or chat name.
-  After a game update, check `IsoPlayer.getDisguisedDisplayName` still returns `getDisplayName` when not disguised
-  (`Names.isDisguised` relies on it) and `SurvivorDesc.getForename` / `getSurname`.
+  After a game update, check that `IsoPlayer.getDisguisedDisplayName` still returns `IGUI_Disguised_Player_Name`
+  for a disguised player, except to viewers who can see player stats (`Names.isDisguised` relies on it; don't
+  compare it with `getDisplayName`, which returns the same text, or "" with `HideDisguisedUserName`), and check
+  `SurvivorDesc.getForename` / `getSurname`.
 - Character outlines are cleared every frame by `IsoMovingObject.renderlast`; `Highlight.lua` sets them again on
   `OnTick`, as vanilla's `DebugContextMenu.onTick` does.
 

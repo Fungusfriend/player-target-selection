@@ -14,6 +14,10 @@ canSeePlayerStats = function() return statsAllowed end
 getText = function(key, a) return a and (key .. ":" .. tostring(a)) or key end
 Capability = { SeesInvisiblePlayers = "SeesInvisiblePlayers" }
 CharacterTrait = { HEMOPHOBIC = "HEMOPHOBIC" }
+-- Vanilla's disguised name, as the getText stub returns it; server option HideDisguisedUserName; whether the
+-- local player's role can see player stats (admins see through disguises).
+DISGUISED = getText("IGUI_Disguised_Player_Name")
+hideNames, viewerAdmin = false, false
 local handlers = {}
 Events = setmetatable({}, { __index = function(t, k)
     local e = { Add = function(f) handlers[k] = f end }
@@ -43,8 +47,20 @@ local function mkPlayer(name, x, y, z)
     p.hasTrait = function(_, t) return p.traits[t] == true end
     p.getRole = function() return p.role end
     p.getCurrentSquare = function() return sq end
-    p.getDisplayName = function() return name end
-    p.getDisguisedDisplayName = function() return p.disguise or name end
+    -- Like the game: both calls already swap in the disguise (IsoPlayer.getUsername(Boolean, Boolean)).
+    -- Only HideDisguisedUserName makes them differ: getDisplayName "" and getDisguisedDisplayName the
+    -- disguised text. Viewers who can see player stats get the real name.
+    local function shown()
+        if p.disguised and not viewerAdmin then return hideNames and "" or DISGUISED end
+        return name
+    end
+    p.getDisplayName = function() return shown() end
+    p.getDisguisedDisplayName = function()
+        local n = shown()
+        if n == "" and hideNames then return DISGUISED end
+        return n
+    end
+    p.isDisguised = function() return p.disguised == true end
     p.getUsername = function() return p.user or name end
     p.getDescriptor = function()
         if p.noDesc then return nil end
@@ -262,11 +278,11 @@ eq("stats: admin label", statsSub and statsSub.options[2].name, "carl (carl_acct
 statsAllowed = false
 
 -- Disguise: trade submenu uses the disguised name
-carl.disguise = "Masked"
+carl.disguised = true
 ctx = vanillaMenu(carl, bx, by - 20)
 onFill(0, ctx, {}, false)
-eq("disguise in trade", ctx.options[3].subMenu.options[2].name, "Masked")
-carl.disguise = nil
+eq("disguise in trade", ctx.options[3].subMenu.options[2].name, DISGUISED)
+carl.disguised = nil
 
 -- Trade too far: greyed out with vanilla tooltip
 carl.x = 13.5
@@ -343,12 +359,25 @@ eq("character: forename only", Names.player(carl, true), "Carl")
 carl.sur = "Cole"
 
 -- Disguise beats a character name, everywhere but Check Stats
-carl.disguise = "Masked"
-eq("character: disguised trade", Names.player(carl, true), "Masked")
-eq("character: disguised where vanilla isn't", Names.player(carl, false), "Masked")
-eq("account: vanilla undisguised spot", Names.player(carl, false, Names.ACCOUNT), "carl")
+-- UsernameDisguises only: getDisplayName and getDisguisedDisplayName are the same text, so comparing them
+-- (the old check) missed the disguise and showed the character name.
+carl.disguised = true
+eq("character: disguised trade", Names.player(carl, true), DISGUISED)
+eq("character: disguised where vanilla uses getDisplayName", Names.player(carl, false), DISGUISED)
+eq("account: vanilla's getDisplayName spot", Names.player(carl, false, Names.ACCOUNT), DISGUISED)
 eq("character: admin never disguised", Names.admin(carl), "Carl Cole (carl_acct)")
-carl.disguise = nil
+-- HideDisguisedUserName: getDisplayName is empty, getDisguisedDisplayName the disguised text.
+hideNames = true
+eq("hide: character disguised", Names.player(carl, false), DISGUISED)
+eq("hide: account follows vanilla", Names.player(carl, false, Names.ACCOUNT), "")
+hideNames = false
+-- A viewer who can see player stats sees through the disguise, as in vanilla.
+viewerAdmin = true
+eq("admin viewer: character name", Names.player(carl, true), "Carl Cole")
+eq("admin viewer: account name", Names.player(carl, true, Names.ACCOUNT), "carl")
+viewerAdmin = false
+carl.disguised = nil
+eq("not disguised", Names.isDisguised(carl), false)
 eq("character: admin label", Names.admin(carl), "Carl Cole (carl_acct)")
 eq("account: admin label", Names.admin(carl, Names.ACCOUNT), "carl (carl_acct)")
 
@@ -364,10 +393,10 @@ setMode(2)
 eq("chat: without Fungal RP Chat", Names.player(carl, true), "Carl Cole")
 FungalRPChat = { Profiles = { name = function(u) return u == "carl_acct" and "Doc Cole" or "?" end } }
 eq("chat: profile name", Names.player(carl, true), "Doc Cole")
-carl.disguise = "Masked"
-eq("chat: disguised", Names.player(carl, true), "Masked")
+carl.disguised = true
+eq("chat: disguised", Names.player(carl, true), DISGUISED)
 eq("chat: admin", Names.admin(carl), "Doc Cole (carl_acct)")
-carl.disguise = nil
+carl.disguised = nil
 FungalRPChat.Profiles.name = function() return "" end
 eq("chat: empty profile falls back", Names.player(carl, true), "Carl Cole")
 FungalRPChat = nil

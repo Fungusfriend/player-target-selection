@@ -46,9 +46,10 @@ the options show, in submenu entries, vanilla's flat options ("Trade with ...") 
 | 2. Chat names | The player's [Fungal RP Chat](https://github.com/Fungusfriend/fungal-rp-chat) name. Without that mod, or before it has the player's name, the character name. |
 | 3. Account names | Vanilla's text: the account name in multiplayer. |
 
-- A disguised player (vanilla's `getDisguisedDisplayName` differs from `getDisplayName`) shows vanilla's disguised name
-  whatever the setting, so the menu can't reveal who is behind a mask. With account names, the menu follows vanilla
-  exactly, including the spots where vanilla doesn't disguise (Wake up, Medical Check's tooltip).
+- A disguised player shows vanilla's disguised name ("Mysterious Person") whatever the setting, so the menu can't reveal
+  who is behind a mask. Vanilla disguises only when the server sets `UsernameDisguises` or `HideDisguisedUserName`, and
+  never to viewers who can see player stats (admins). With account names, the menu follows vanilla exactly, including
+  where `HideDisguisedUserName` leaves vanilla's text without a name (Wake up, Medical Check's tooltip).
 - Check Stats is an admin tool: it shows the chosen name undisguised, plus the account name when it differs.
 - Vanilla's flat option or tooltip is renamed only while its text is still vanilla's, so another mod's text stays.
 
