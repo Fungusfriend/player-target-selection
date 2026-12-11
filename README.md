@@ -14,12 +14,12 @@ options, and which one depends on exactly where you clicked.
 
 Options that target another player (all from `doClickedPlayerMenu`):
 
-| Option | Vanilla shows it when | Submenu entry name |
+| Option | Vanilla shows it when | Player shown as |
 |---|---|---|
-| Medical Check | you aren't Hemophobic; greyed out beyond 2 tiles or a floor apart | disguised name |
-| Wake up | debug mode only, target asleep | display name |
-| Check Stats | multiplayer, your role can see player stats (admins) | display name (account name) |
-| Trade | multiplayer, target awake, no trade window open; greyed out beyond 2 tiles | disguised name |
+| Medical Check | you aren't Hemophobic; greyed out beyond 2 tiles or a floor apart | name, or disguise |
+| Wake up | debug mode only, target asleep | name, or disguise |
+| Check Stats | multiplayer, your role can see player stats (admins) | name (account name), never disguised |
+| Trade | multiplayer, target awake, no trade window open; greyed out beyond 2 tiles | name, or disguise |
 
 After vanilla fills the menu (`OnFillWorldObjectContextMenu`), the mod:
 
@@ -29,8 +29,25 @@ After vanilla fills the menu (`OnFillWorldObjectContextMenu`), the mod:
    qualify, vanilla's flat option when one does. Same handlers, same rules, same tooltips.
 3. Outlines the hovered option's player with the world item highlight colour.
 
-With one player near the click and vanilla's options already pointing at them, the menu is left as is (plus the hover
-outline).
+With one player near the click and vanilla's options already pointing at them, vanilla's options are kept (plus the
+hover outline), with the player's name switched as below.
+
+## Names
+
+Sandbox option **Player Target Selection > Names in player menus** (`PlayerTargetSelection.NameShown`) picks the name
+the options show, in submenu entries, vanilla's flat options ("Trade with ...") and the "get closer" tooltips:
+
+| Value | Shows |
+|---|---|
+| 1. Character names (default) | The character's forename and surname. |
+| 2. Chat names | The player's [Fungal RP Chat](https://github.com/Fungusfriend/fungal-rp-chat) name. Without that mod, or before it has the player's name, the character name. |
+| 3. Account names | Vanilla's text: the account name in multiplayer. |
+
+- A disguised player (vanilla's `getDisguisedDisplayName` differs from `getDisplayName`) shows vanilla's disguised name
+  whatever the setting, so the menu can't reveal who is behind a mask. With account names, the menu follows vanilla
+  exactly, including the spots where vanilla doesn't disguise (Wake up, Medical Check's tooltip).
+- Check Stats is an admin tool: it shows the chosen name undisguised, plus the account name when it differs.
+- Vanilla's flat option or tooltip is renamed only while its text is still vanilla's, so another mod's text stays.
 
 ## For other mods
 
@@ -47,9 +64,10 @@ The handlers are looked up when the menu is built, so wrapping `ISWorldObjectCon
 | File | What it does |
 |---|---|
 | `Core.lua` | Namespace, flags, hit-test tuning, logging (`log` only with `-debug`). |
+| `Names.lua` | Which name a player is shown with (sandbox option, disguise, Check Stats). |
 | `Targets.lua` | Port of vanilla's rules per option; finds and sorts players near the click. |
 | `Highlight.lua` | Hover outline, set again every tick while the option is highlighted. |
-| `Menu.lua` | Removes vanilla's options and adds the grouped ones. |
+| `Menu.lua` | Removes vanilla's options and adds the grouped ones, or renames the player in vanilla's. |
 
 ## Testing
 

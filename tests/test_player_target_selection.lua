@@ -21,6 +21,8 @@ Events = setmetatable({}, { __index = function(t, k)
 local hlColor = { name = "hl" }
 getCore = function() return { getWorldItemHighlightColor = function() return hlColor end } end
 JoypadState = { players = {} }
+-- Account names (vanilla's text) until the name-mode tests below.
+SandboxVars = { PlayerTargetSelection = { NameShown = 3 } }
 
 -- Simple iso projection: one x step = 32 px across, one floor = 96 px up.
 isoToScreenX = function(_, x, y, z) return (x - y) * 32 end
@@ -44,6 +46,10 @@ local function mkPlayer(name, x, y, z)
     p.getDisplayName = function() return name end
     p.getDisguisedDisplayName = function() return p.disguise or name end
     p.getUsername = function() return p.user or name end
+    p.getDescriptor = function()
+        if p.noDesc then return nil end
+        return { getForename = function() return p.fore or "" end, getSurname = function() return p.sur or "" end }
+    end
     p.setHighlighted = function(_, n, on) p.hl[n] = on end
     p.setOutlineHighlight = function(_, n, on) p.outline[n] = on end
     p.setHighlightColor = function(_, n, c) p.hlColor = c end
@@ -302,6 +308,105 @@ ctx = vanillaMenu(carl, bx, by - 20)
 onFill(0, ctx, {}, false)
 eq("disabled flag", names(ctx), "Walk to | ContextMenu_Medical_Check | ContextMenu_Trade:carl | Sit on ground")
 PTS.enabled = true
+
+-- Name modes -------------------------------------------------------------------
+local Names = PTS.Names
+bob.fore, bob.sur = "Bob", "Baker"
+carl.fore, carl.sur = "Carl", "Cole"
+carl.user = "carl_acct"
+local function setMode(v) SandboxVars.PlayerTargetSelection.NameShown = v end
+
+SandboxVars = nil
+eq("mode: default without sandbox vars", Names.mode(), Names.CHARACTER)
+SandboxVars = { PlayerTargetSelection = {} }
+eq("mode: default without option", Names.mode(), Names.CHARACTER)
+setMode(1); eq("mode 1", Names.mode(), Names.CHARACTER)
+setMode(2); eq("mode 2", Names.mode(), Names.CHAT)
+setMode(3); eq("mode 3", Names.mode(), Names.ACCOUNT)
+
+-- Character names in submenus
+setMode(1)
+others = { bob, carl }
+ctx = vanillaMenu(carl, bx, by - 20)
+onFill(0, ctx, {}, false)
+eq("character: medical entries", ctx.options[2].subMenu.options[1].name, "Bob Baker")
+eq("character: trade entries", ctx.options[3].subMenu.options[2].name, "Carl Cole")
+
+-- Fallbacks: no descriptor or a blank name -> vanilla's display name
+carl.noDesc = true
+eq("character: no descriptor", Names.player(carl, true), "carl")
+carl.noDesc = nil
+carl.fore, carl.sur = " ", ""
+eq("character: blank name", Names.player(carl, true), "carl")
+carl.fore, carl.sur = "Carl", ""
+eq("character: forename only", Names.player(carl, true), "Carl")
+carl.sur = "Cole"
+
+-- Disguise beats a character name, everywhere but Check Stats
+carl.disguise = "Masked"
+eq("character: disguised trade", Names.player(carl, true), "Masked")
+eq("character: disguised where vanilla isn't", Names.player(carl, false), "Masked")
+eq("account: vanilla undisguised spot", Names.player(carl, false, Names.ACCOUNT), "carl")
+eq("character: admin never disguised", Names.admin(carl), "Carl Cole (carl_acct)")
+carl.disguise = nil
+eq("character: admin label", Names.admin(carl), "Carl Cole (carl_acct)")
+eq("account: admin label", Names.admin(carl, Names.ACCOUNT), "carl (carl_acct)")
+
+-- Check Stats submenu in character mode
+statsAllowed = true
+ctx = vanillaMenu(carl, bx, by - 20)
+onFill(0, ctx, {}, false)
+eq("character: stats submenu", ctx.options[3].subMenu.options[2].name, "Carl Cole (carl_acct)")
+statsAllowed = false
+
+-- Chat names: Fungal RP Chat's profile, else the character name
+setMode(2)
+eq("chat: without Fungal RP Chat", Names.player(carl, true), "Carl Cole")
+FungalRPChat = { Profiles = { name = function(u) return u == "carl_acct" and "Doc Cole" or "?" end } }
+eq("chat: profile name", Names.player(carl, true), "Doc Cole")
+carl.disguise = "Masked"
+eq("chat: disguised", Names.player(carl, true), "Masked")
+eq("chat: admin", Names.admin(carl), "Doc Cole (carl_acct)")
+carl.disguise = nil
+FungalRPChat.Profiles.name = function() return "" end
+eq("chat: empty profile falls back", Names.player(carl, true), "Carl Cole")
+FungalRPChat = nil
+
+-- Single player near the click: vanilla's options kept, name switched in place
+setMode(1)
+others = { bob }
+ctx = vanillaMenu(bob, bx, by - 20)
+onFill(0, ctx, {}, false)
+eq("relabel: flat trade", names(ctx), "Walk to | ContextMenu_Medical_Check | ContextMenu_Trade:Bob Baker | Sit on ground")
+eq("relabel: handler kept", ctx.options[3].param1 == ISWorldObjectContextMenu.onTrade and ctx.options[3].param4 == bob, true)
+
+-- Another mod's text is left alone
+ctx = vanillaMenu(bob, bx, by - 20)
+ctx.options[3].name = "Barter with bob"
+onFill(0, ctx, {}, false)
+eq("relabel: other mod's text kept", ctx.options[3].name, "Barter with bob")
+
+-- Greyed-out tooltip switched too
+ctx = vanillaMenu(bob, bx, by - 20)
+ctx.options[3].toolTip = { description = "ContextMenu_GetCloserToTrade:bob" }
+bob.x = 13.5
+onFill(0, ctx, {}, false)
+bob.x = 11
+eq("relabel: tooltip", ctx.options[3].toolTip.description, "ContextMenu_GetCloserToTrade:Bob Baker")
+
+-- Account mode keeps vanilla's text
+setMode(3)
+ctx = vanillaMenu(bob, bx, by - 20)
+onFill(0, ctx, {}, false)
+eq("account: flat trade untouched", ctx.options[3].name, "ContextMenu_Trade:bob")
+
+-- Wake up in character mode
+setMode(1)
+debugMode = true
+bob.asleep = true
+eq("character: wake flat label", PTS.Targets.ACTIONS[2].flatLabel(bob), "ContextMenu_Wake_Other:Bob Baker")
+debugMode = false
+bob.asleep = false
 
 print(fails == 0 and "\nall passed" or ("\n" .. fails .. " failed"))
 os.exit(fails == 0 and 0 or 1)

@@ -15,7 +15,9 @@
 -- update, diff those in the bytecode dump.
 
 require "PlayerTargetSelection/Core"
+require "PlayerTargetSelection/Names"
 local PTS = PlayerTargetSelection
+local Names = PTS.Names
 
 local Targets = {}
 PTS.Targets = Targets
@@ -45,25 +47,17 @@ local function tradingUIOpen(me)
     return ui ~= nil and ui:isVisible()
 end
 
--- Name shown for a player in a submenu. Trade uses the disguised name, as vanilla's "Trade with %1" does,
--- so the menu doesn't reveal who is behind a mask. Check Stats is an admin tool: show the real name and,
--- when it differs, the account name.
-local function disguisedName(p) return p:getDisguisedDisplayName() end
-local function adminName(p)
-    local display, user = p:getDisplayName(), p:getUsername()
-    if user and user ~= "" and user ~= display then
-        return display .. " (" .. user .. ")"
-    end
-    return display
-end
-
 -- One entry per vanilla option, in vanilla's order. handler() is looked up when the menu is built, so other
 -- mods' wrappers of these functions still run. Each option calls handler(worldobjects, me, other).
 --   show(me, other)  -> whether vanilla would offer it for this player
---   blocked(me, other) -> tooltip text when it's offered but greyed out, else nil
---   flatLabel(other) -> vanilla's text for the single-player option
+--   blocked(me, other, mode) -> tooltip text when it's offered but greyed out, else nil
+--   flatLabel(other, mode) -> vanilla's text for the single-player option
 --   parentLabel()    -> text of the submenu's parent option
---   itemLabel(other) -> text of the player's entry in the submenu
+--   itemLabel(other, mode) -> text of the player's entry in the submenu
+-- Player names come from Names.lua; mode (Names.CHARACTER / CHAT / ACCOUNT) defaults to the sandbox option.
+-- With Names.ACCOUNT the texts are vanilla's: the second argument of Names.player says whether vanilla uses
+-- the disguised name there. Submenu entries for Trade and Medical Check use the disguised name, as vanilla's
+-- "Trade with %1" does, so the menu doesn't reveal who is behind a mask.
 Targets.ACTIONS = {
     {
         id = "medical",
@@ -71,23 +65,25 @@ Targets.ACTIONS = {
         show = function(me, other)
             return not me:hasTrait(CharacterTrait.HEMOPHOBIC) and Targets.canSee(me, other)
         end,
-        blocked = function(me, other)
+        blocked = function(me, other, mode)
             if Targets.medicalForbidden(me, other) then
-                return getText("ContextMenu_GetCloser", other:getDisplayName())
+                return getText("ContextMenu_GetCloser", Names.player(other, false, mode))
             end
         end,
         flatLabel = function() return getText("ContextMenu_Medical_Check") end,
         parentLabel = function() return getText("ContextMenu_Medical_Check") end,
-        itemLabel = disguisedName,
+        itemLabel = function(other, mode) return Names.player(other, true, mode) end,
     },
     {
         id = "wake",
         handler = function() return ISWorldObjectContextMenu.onWakeOther end,
         -- Vanilla checks Core.debug: debug mode only.
         show = function(me, other) return other:isAsleep() and isDebugEnabled() end,
-        flatLabel = function(other) return getText("ContextMenu_Wake_Other", other:getDisplayName()) end,
+        flatLabel = function(other, mode)
+            return getText("ContextMenu_Wake_Other", Names.player(other, false, mode))
+        end,
         parentLabel = function() return getText("ContextMenu_PlayerTargetSelection_WakeUp") end,
-        itemLabel = function(other) return other:getDisplayName() end,
+        itemLabel = function(other, mode) return Names.player(other, false, mode) end,
     },
     {
         id = "stats",
@@ -98,7 +94,7 @@ Targets.ACTIONS = {
         -- Vanilla's text is a literal, not a translation key.
         flatLabel = function() return "Check Stats" end,
         parentLabel = function() return "Check Stats" end,
-        itemLabel = adminName,
+        itemLabel = Names.admin,
     },
     {
         id = "trade",
@@ -106,14 +102,16 @@ Targets.ACTIONS = {
         show = function(me, other)
             return not other:isAsleep() and Targets.canSee(me, other) and isClient() and not tradingUIOpen(me)
         end,
-        blocked = function(me, other)
+        blocked = function(me, other, mode)
             if not within2(me, other) then
-                return getText("ContextMenu_GetCloserToTrade", other:getDisguisedDisplayName())
+                return getText("ContextMenu_GetCloserToTrade", Names.player(other, true, mode))
             end
         end,
-        flatLabel = function(other) return getText("ContextMenu_Trade", other:getDisguisedDisplayName()) end,
+        flatLabel = function(other, mode)
+            return getText("ContextMenu_Trade", Names.player(other, true, mode))
+        end,
         parentLabel = function() return getText("ContextMenu_PlayerTargetSelection_Trade") end,
-        itemLabel = disguisedName,
+        itemLabel = function(other, mode) return Names.player(other, true, mode) end,
     },
 }
 
@@ -199,7 +197,7 @@ function Targets.collect(playerNum, me, vanillaPick, worldobjects, sx, sy)
     table.sort(found, function(a, b)
         local da, db = a.dist or 1e30, b.dist or 1e30
         if da ~= db then return da < db end
-        return tostring(a.player:getDisguisedDisplayName()) < tostring(b.player:getDisguisedDisplayName())
+        return tostring(Names.player(a.player, true)) < tostring(Names.player(b.player, true))
     end)
     local list = {}
     for i, e in ipairs(found) do list[i] = e.player end

@@ -8,6 +8,11 @@
   `MedicalRequests.isCheckForbidden` (see `Targets.lua`). After a game update, diff those in the bytecode dump.
 - License: GPL-3.0-or-later, except `Targets.lua` (ported game code, The Indie Stone's; see README License). New code
   ported from the game goes in `Targets.lua` or another file headed the same way, never in a GPL file.
+- Player names: `Names.lua`, chosen by sandbox option `NameShown` (character, Fungal RP Chat, account; character by
+  default). Chat names come from `FungalRPChat.Profiles.name(username)`, an optional soft dependency (no `require=`);
+  if that API changes, chat names fall back to character names. A disguise always wins over a character or chat name.
+  After a game update, check `IsoPlayer.getDisguisedDisplayName` still returns `getDisplayName` when not disguised
+  (`Names.isDisguised` relies on it) and `SurvivorDesc.getForename` / `getSurname`.
 - Character outlines are cleared every frame by `IsoMovingObject.renderlast`; `Highlight.lua` sets them again on
   `OnTick`, as vanilla's `DebugContextMenu.onTick` does.
 

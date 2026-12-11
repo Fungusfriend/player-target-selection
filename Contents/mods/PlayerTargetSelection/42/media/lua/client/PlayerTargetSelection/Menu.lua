@@ -6,12 +6,15 @@
 -- Vanilla adds Medical Check / Wake up / Check Stats / Trade for one player (see Targets.lua). After vanilla
 -- has filled the menu, this removes those options and adds them back in the same place for every player near
 -- the click: a submenu listing the players when two or more qualify, else vanilla's flat option. Each
--- player's option outlines that character while hovered.
+-- player's option outlines that character while hovered. Players are named as the sandbox option
+-- NameShown says (Names.lua).
 
 require "PlayerTargetSelection/Core"
+require "PlayerTargetSelection/Names"
 require "PlayerTargetSelection/Targets"
 require "PlayerTargetSelection/Highlight"
 local PTS = PlayerTargetSelection
+local Names = PTS.Names
 local Targets = PTS.Targets
 local Highlight = PTS.Highlight
 
@@ -67,6 +70,27 @@ function Menu.findVanilla(menu, me)
     return found, pick
 end
 
+-- Vanilla's own options for one player, kept: switch the player's name in their text and greyed-out
+-- tooltip to the name the sandbox option picks. Only text still equal to vanilla's is changed, so another
+-- mod's edits to it stay.
+function Menu.relabel(opt, me, other)
+    local mode = Names.mode()
+    if mode == Names.ACCOUNT then return end
+    for _, action in ipairs(Targets.ACTIONS) do
+        if opt.param1 == action.handler() then
+            if opt.name == action.flatLabel(other, Names.ACCOUNT) then
+                opt.name = action.flatLabel(other, mode)
+            end
+            local tip = opt.toolTip
+            local old = action.blocked and action.blocked(me, other, Names.ACCOUNT)
+            if old and type(tip) == "table" and tip.description == old then
+                tip.description = action.blocked(me, other, mode)
+            end
+            return
+        end
+    end
+end
+
 local function addTargetOption(menu, action, label, worldobjects, me, other)
     local opt = menu:addGetUpOption(label, worldobjects, action.handler(), me, other)
     local reason = action.blocked and action.blocked(me, other)
@@ -113,12 +137,14 @@ function Menu.onFill(playerNum, context, worldobjects, test)
 
     local players = Targets.collect(playerNum, me, vanillaPick, worldobjects, context.requestX, context.requestY)
     if #players == 0 then return end
-    -- Nothing to change: vanilla's options already cover the only player, so leave them (and any other
-    -- mod's edits to them) alone. Still add the hover outline.
+    -- Nothing to regroup: vanilla's options already cover the only player, so keep them (and any other
+    -- mod's edits to them). Still add the hover outline and switch the name.
     if #players == 1 and #vanillaIdx > 0 and players[1] == vanillaPick and not PTS.alwaysSubmenu then
         for _, i in ipairs(vanillaIdx) do
             Highlight.initOption(context.options[i], vanillaPick)
+            Menu.relabel(context.options[i], me, vanillaPick)
         end
+        refreshSize(context)
         return
     end
 
