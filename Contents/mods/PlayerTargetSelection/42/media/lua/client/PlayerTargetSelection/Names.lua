@@ -4,9 +4,8 @@
 -- Which name the menus show for a player: the character's name (default), the Fungal RP Chat name, or the
 -- name vanilla shows (the account name in multiplayer). Sandbox option PlayerTargetSelection.NameShown.
 --
--- A disguise always wins over a character or chat name: when vanilla's getDisguisedDisplayName differs from
--- getDisplayName, the player is masked and the menu shows vanilla's disguised text, so the name can't reveal
--- who is behind the mask. Account names follow vanilla exactly (Targets.lua says where vanilla disguises).
+-- A disguise always wins over a character or chat name: when vanilla hides the player's name behind a disguise
+-- (Names.isDisguised), the menu shows vanilla's disguised text, so the name can't reveal who is behind the mask. Account names follow vanilla exactly (Targets.lua says where vanilla disguises).
 -- Check Stats is an admin tool: it shows the name undisguised, plus the account name when it differs.
 
 require "PlayerTargetSelection/Core"
@@ -60,8 +59,15 @@ function Names.real(p, mode)
     return Names.character(p) or p:getDisplayName()
 end
 
+-- Whether vanilla hides this player's name from the local player behind a disguise.
+-- getDisplayName and getDisguisedDisplayName read the same cached name, and both already swap in the
+-- disguise (IsoPlayer.getUsername(Boolean, Boolean), build 26486631), so comparing them doesn't work. Vanilla
+-- shows a disguised player as IGUI_Disguised_Player_Name, except to viewers whose role can see player stats,
+-- who get the real name: so the player is disguised for us when that text is what vanilla shows.
+-- getDisguisedDisplayName runs first: building the cached name updates isDisguised().
 function Names.isDisguised(p)
-    return p:getDisguisedDisplayName() ~= p:getDisplayName()
+    local shown = p:getDisguisedDisplayName()
+    return p:isDisguised() and shown == getText("IGUI_Disguised_Player_Name")
 end
 
 -- Name for a player in a menu label or tooltip.
