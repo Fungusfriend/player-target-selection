@@ -26,7 +26,8 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-07
 - **Decision:** Context menu options that target a player become submenus listing nearby players.
-- **Reason:** Not recorded.
+- **Reason:** It's difficult in the vanilla game to target the desired player when many players are standing close
+  together.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
@@ -34,7 +35,8 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** Not recorded (2026-12-07 to 2026-12-08)
 - **Decision:** Hovering a name in the submenu outlines that player, the way the inventory highlights an item.
-- **Reason:** Not recorded.
+- **Reason:** The menu lists account names, not character names, so it can be unclear which character is the one you
+  want. Highlighting them can help.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
@@ -43,7 +45,7 @@ text, so an emoji or added word would break links to the entry.
 - **Date:** Not recorded (2026-12-07 to 2026-12-08)
 - **Decision:** The mod covers Medical Check, Wake up, Check Stats and Trade. Wake up is debug-only in vanilla; Claude
   found it.
-- **Reason:** Not recorded.
+- **Reason:** Any option that targets a player should be covered.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend (Wake up: Claude, accepted by Fungusfriend)
 
@@ -51,7 +53,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** Not recorded (2026-12-07 to 2026-12-08)
 - **Decision:** The mod is client-only. Each submenu entry calls vanilla's handler with vanilla's arguments.
-- **Reason:** Not recorded.
+- **Reason:** It's best not to overwrite anything that doesn't need to be overwritten.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
