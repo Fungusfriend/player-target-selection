@@ -73,6 +73,12 @@ The handlers are looked up when the menu is built, so wrapping `ISWorldObjectCon
 | `Highlight.lua` | Hover outline, set again every tick while the option is highlighted. |
 | `Menu.lua` | Removes vanilla's options and adds the grouped ones, or renames the player in vanilla's. |
 
+## Versions
+
+The Workshop item changes only when a version is released. Each release is tagged `vX.Y.Z` and listed under
+[Releases](https://github.com/Fungusfriend/player-target-selection/releases), with its notes in
+[CHANGELOG.md](CHANGELOG.md). `main` can have changes that aren't released yet.
+
 ## Testing
 
 See [TESTING.md](TESTING.md). Offline tests: `.\tests\run-tests.ps1` (needs LuaJIT).
