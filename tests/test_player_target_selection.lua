@@ -90,7 +90,7 @@ ISWorldObjectContextMenu = {
     fetchVars = {},
     addToolTip = function() return {} end,
 }
-ISTradingUI = { GetUIForPlayer = function() return nil end }
+ISTradingUI = { GetUIForPlayer = function(playerObj) return nil end }
 
 -- Minimal ISContextMenu: options list, pool, submenus.
 ISContextMenu = {}
