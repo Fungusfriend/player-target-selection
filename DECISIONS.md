@@ -43,7 +43,7 @@ text, so an emoji or added word would break links to the entry.
 ### Options covered
 
 - **Date:** Not recorded (2026-12-07 to 2026-12-08)
-- **Decision:** The mod covers Medical Check, Wake up, Check Stats and Trade. Wake up is debug-only in vanilla; Claude
+- **Decision:** The mod covers Medical Check, Wake up, Check Stats, and Trade. Wake up is debug-only in vanilla; Claude
   found it.
 - **Reason:** Any option that targets a player should be covered.
 - **Rejected:** None recorded.
@@ -66,7 +66,7 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** Keeping it under the GPL.
 - **By:** Claude found it, Fungusfriend chose the same treatment as `chat-bubble-fix` `Text.lua`
 
-### Character, chat or account names
+### Character, chat, or account names
 
 - **Date:** 2026-12-11
 - **Decision:** The menus show character names by default; a sandbox option switches to Fungal RP Chat names or
@@ -78,4 +78,4 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** A client mod option (the server couldn't enforce hiding account names), both a sandbox and a client
   option, a Lua flag only; ignoring the disguise; Check Stats without the account name; leaving vanilla's flat option
   with the account name.
-- **By:** Fungusfriend (setting, disguise, Check Stats and renaming: Claude, accepted by Fungusfriend)
+- **By:** Fungusfriend (setting, disguise, Check Stats, and renaming: Claude, accepted by Fungusfriend)

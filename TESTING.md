@@ -6,7 +6,7 @@
 .\tests\run-tests.ps1
 ```
 
-They cover the menu rewrite (vanilla options found, removed and replaced in place, ids renumbered), each option's
+They cover the menu rewrite (vanilla options found, removed, and replaced in place, ids renumbered), each option's
 rules (invisible, animal, Hemophobic, Check Stats, disguise, trade distance, debug-only Wake up), the screen hit test,
 the hover outline's tick refresh, and the name modes (character, chat, account, disguise, renaming vanilla's
 options), with the game API stubbed out. They don't prove the game calls behave as expected: that's what the in-game
@@ -47,11 +47,11 @@ Follow [`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/
 | 12 | 👤👤👤 | **Mixed distance.** B next to A, C 3 tiles away, A clicks between them: in the Trade submenu, C is greyed out with the tooltip, B isn't. | |
 | 13 | 👤👤 | **Wake up (debug).** Server and A in debug mode, B asleep. A right-clicks B: `Wake up tester2` works. Without debug mode it isn't offered (vanilla). | |
 | 14 | 👤👤 | **Joypad.** If a controller is available: A's joypad context menu on B shows the options; navigating to them outlines B. | |
-| 15 | 👤👤 | **Sandbox page.** Host or server settings show a `Player Target Selection` page with `Names in player menus`, its tooltip and three values; `Character names` is the default. | |
+| 15 | 👤👤 | **Sandbox page.** Host or server settings show a `Player Target Selection` page with `Names in player menus`, its tooltip, and three values; `Character names` is the default. | |
 | 16 | 👤👤 | **Character names (1).** A right-clicks next to B: `Trade with <B's forename surname>`. Move B 3 tiles away: tooltip `You need to get closer to <B's character name>`. With C (👤👤👤): Trade and Medical Check submenus list character names. A as admin: Check Stats submenu shows `<character name> (tester2)`. | |
 | 17 | 👤👤 | **Chat names (2).** With Fungal RP Chat, B sets a chat name: the options show it. Without Fungal RP Chat on the server: character names. | |
-| 18 | 👤👤 | **Disguise.** Server `servertest.ini`: `UsernameDisguises=true`. Run it again with `HideDisguisedUserName=true` too. Vanilla shows a disguised player as `Mysterious Person`, except to admins (roles that can see player stats), who see through disguises. A wears a disguise outside a safehouse: a balaclava, gas mask or hockey mask, or a bandana mask with glasses. B (not admin) right-clicks A: in modes 1 and 2, Trade and Medical Check show `Mysterious Person`, never A's character or chat name. Mode 3 matches vanilla. Then A takes it off and B puts it on. A right-clicks B: the options show B's character or chat name as the mode picks, and Check Stats shows the real name. | |
-| 19 | 👤👤 | **No errors.** Search A's `console.txt` for `PlayerTargetSelection`, `ERROR` and `tried to call nil`. | |
+| 18 | 👤👤 | **Disguise.** Server `servertest.ini`: `UsernameDisguises=true`. Run it again with `HideDisguisedUserName=true` too. Vanilla shows a disguised player as `Mysterious Person`, except to admins (roles that can see player stats), who see through disguises. A wears a disguise outside a safehouse: a balaclava, gas mask, or hockey mask, or a bandana mask with glasses. B (not admin) right-clicks A: in modes 1 and 2, Trade and Medical Check show `Mysterious Person`, never A's character or chat name. Mode 3 matches vanilla. Then A takes it off and B puts it on. A right-clicks B: the options show B's character or chat name as the mode picks, and Check Stats shows the real name. | |
+| 19 | 👤👤 | **No errors.** Search A's `console.txt` for `PlayerTargetSelection`, `ERROR`, and `tried to call nil`. | |
 
 If case 2 flickers, the outline isn't surviving to the frame's render: move the refresh in `Highlight.lua` from
 `OnTick` to `OnPreUIDraw` and retest.

@@ -10,7 +10,7 @@
 --
 -- Vanilla (Java ISWorldObjectContextMenuLogic.fetch, build 42) stores one fetch.clickedPlayer: every other
 -- IsoPlayer found under the click overwrites it, so in a crowd only the last one gets options.
--- doClickedPlayerMenu then adds Medical Check, Wake up, Check Stats and Trade for that one player.
+-- doClickedPlayerMenu then adds Medical Check, Wake up, Check Stats, and Trade for that one player.
 -- The rules below are ported from doClickedPlayerMenu and MedicalRequests.isCheckForbidden. After a game
 -- update, diff those in the bytecode dump.
 

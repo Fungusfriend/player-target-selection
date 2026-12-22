@@ -38,7 +38,7 @@ hover outline), with the player's name switched as below.
 ## Names
 
 Sandbox option **Player Target Selection > Names in player menus** (`PlayerTargetSelection.NameShown`) picks the name
-the options show, in submenu entries, vanilla's flat options ("Trade with ...") and the "get closer" tooltips:
+the options show, in submenu entries, vanilla's flat options ("Trade with ..."), and the "get closer" tooltips:
 
 | Value | Shows |
 |---|---|
@@ -85,7 +85,7 @@ See [TESTING.md](TESTING.md). Offline tests: `.\tests\run-tests.ps1` (needs LuaJ
 
 ## Contributing
 
-Bug reports, fixes and translations are welcome: see the shared
+Bug reports, fixes, and translations are welcome: see the shared
 [contributing guide](https://github.com/Fungusfriend/.github/blob/main/CONTRIBUTING.md).
 
 ## License
