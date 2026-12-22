@@ -1,14 +1,14 @@
 version=1
 title=Player Target Selection
-description=When players stand close together, it's hard to right-click the one you mean for a trade, a medical check or Check Stats: vanilla only offers these options for one player under the click. This mod lists every player near the click, so you can pick.
+description=When players stand close together, it's hard to right-click the one you mean for a trade, a medical check, or Check Stats: vanilla only offers these options for one player under the click. This mod lists every player near the click, so you can pick.
 description=
 description=[img]TODO: Trade submenu listing several players, with the hovered one outlined[/img]
 description=
 description=[h2]Features[/h2]
 description=[list]
-description=[*][b]Player submenus[/b]: Trade, Medical Check, Check Stats (admins) and Wake up (debug mode only) each open a submenu of the players near the click, nearest first. Each option follows vanilla's rules, so Trade and Medical Check are still greyed out beyond 2 tiles.
+description=[*][b]Player submenus[/b]: Trade, Medical Check, Check Stats (admins), and Wake up (debug mode only) each open a submenu of the players near the click, nearest first. Each option follows vanilla's rules, so Trade and Medical Check are still greyed out beyond 2 tiles.
 description=[*][b]Hover outline[/b]: hovering a name outlines that character, the same way an item is outlined when you hover it in the inventory.
-description=[*][b]Names in player menus[/b] (sandbox, set by the server or host; default Character names): players are named by Character names, Chat names (from Fungal RP Chat; character names without it) or Account names (vanilla). A disguised player shows the game's disguised name whatever is chosen. Check Stats also shows the account name, for admins.
+description=[*][b]Names in player menus[/b] (sandbox, set by the server or host; default Character names): players are named by Character names, Chat names (from Fungal RP Chat; character names without it), or Account names (vanilla). A disguised player shows the game's disguised name whatever is chosen. Check Stats also shows the account name, for admins.
 description=[*][b]One player nearby[/b]: the menu looks like vanilla's, with the hover outline added and the player's name shown as the sandbox option says.
 description=[/list]
 description=
